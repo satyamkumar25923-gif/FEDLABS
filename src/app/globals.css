@@ -1,6 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
+  --font-inter: "Inter";
+  --font-outfit: "Outfit";
   --page-bg: #1c1c1c;
   --surface: #0f1115;
   --surface-elevated: #14171d;
@@ -533,4 +536,285 @@ body,
 .tech-chip--accent {
   border-color: rgba(255, 138, 0, 0.35);
   background: rgba(255, 138, 0, 0.15);
+}
+
+/* ==========================================================================
+   Dashboard design system
+   Matches the FED KIIT dashboard language: near-black canvas, rounded cards,
+   orange accent reserved for actions, muted uppercase micro-labels.
+   ========================================================================== */
+
+:root {
+  --dash-bg: #0a0a0a;
+  --dash-card: #121212;
+  --dash-card-raised: #171717;
+  --dash-tile: #1a1a1a;
+  --dash-border: rgba(255, 255, 255, 0.07);
+  --dash-border-strong: rgba(255, 255, 255, 0.12);
+  --dash-label: rgba(255, 255, 255, 0.45);
+  --dash-body: rgba(255, 255, 255, 0.68);
+
+  /* Semantic status colours. Always paired with an icon and a text label -
+     never the sole carrier of meaning, for colour-blind users. */
+  --status-ok: #22c55e;
+  --status-warn: #f59e0b;
+  --status-danger: #ef4444;
+  --status-info: #38bdf8;
+  --status-idle: rgba(255, 255, 255, 0.38);
+
+  /* Platform brand colours. Used only for logo marks and the 2px card edge,
+     so they can never be confused with our own orange call-to-action. */
+  /* ---- Data visualization ------------------------------------------------
+     Categorical series colours. This is NOT a free palette: the slot ORDER is
+     the colour-blind-safety mechanism, and these three were validated with the
+     dataviz validator against our actual card surface (#121212), in dark mode,
+     on the ALL-PAIRS list (the strict one, needed for donut/scatter/legend
+     sets where any two slots can end up adjacent):
+
+       lightness band    PASS  all inside OKLCH L 0.48-0.70
+       chroma floor      PASS  all >= 0.1
+       CVD separation    PASS  worst pair dE 12.8 (deuteranopia), target >= 8
+       normal vision     PASS  worst pair dE 19.4, floor >= 15
+       contrast          PASS  all >= 3:1 against #121212
+
+     Do not add a fourth slot by picking a nice colour: a 4th puts yellow and
+     orange on screen together, which FAILS the all-pairs floors. Past three
+     series, fold the tail into "Other" or use small multiples. */
+  --viz-1: #338ced;
+  --viz-2: #e76624;
+  --viz-3: #00a888;
+
+  /* Sequential ramp (one hue, light -> dark) for magnitude-only encoding such
+     as a single-series bar chart or a heatmap. Never a rainbow. */
+  --viz-seq-100: #cce3fd;
+  --viz-seq-250: #84b9f3;
+  --viz-seq-400: #338ced;
+  --viz-seq-550: #1b64be;
+  --viz-seq-600: #1757ac;
+
+  /* Chart furniture stays recessive so the data is the loudest thing. */
+  --viz-grid: rgba(255, 255, 255, 0.055);
+  --viz-axis: rgba(255, 255, 255, 0.14);
+  --viz-surface: #121212;
+
+  --brand-reddit: #ff4500;
+  --brand-x: #e7e9ea;
+  --brand-linkedin: #0a66c2;
+  --brand-instagram: #e1306c;
+}
+
+@theme inline {
+  --color-dash-bg: var(--dash-bg);
+  --color-dash-card: var(--dash-card);
+  --color-dash-card-raised: var(--dash-card-raised);
+  --color-dash-tile: var(--dash-tile);
+  --color-dash-border: var(--dash-border);
+  --color-dash-label: var(--dash-label);
+  --color-status-ok: var(--status-ok);
+  --color-status-warn: var(--status-warn);
+  --color-status-danger: var(--status-danger);
+  --color-status-idle: var(--status-idle);
+}
+
+/* Canvas: near-black with the faint grid seen across FED dashboards. */
+.dash-canvas {
+  background-color: var(--dash-bg);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+}
+
+.dash-card {
+  background: var(--dash-card);
+  border: 1px solid var(--dash-border);
+  border-radius: 18px;
+}
+
+/* The topbar is a floating sticky pill, so anything scrolled to sits under it
+ * unless the document reserves room. Covers in-page anchors and
+ * scrollIntoView; Lenis is configured with a matching anchor offset. */
+html {
+  scroll-padding-top: 6.5rem;
+}
+
+/* ---------------------------------------------------------------- rhythm
+ * Cards were hand-padded per instance (p-2 through p-6, plus p-0), so section
+ * edges did not line up down a page and the dashboard read as uneven. These
+ * set ONE scale: dash-card carries its own padding, and the few genuinely
+ * different cases opt out explicitly with dash-card--flush.
+ */
+.dash-card {
+  padding: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .dash-card {
+    padding: 1rem;
+  }
+}
+
+/* For cards whose children own the edges - list rows, a table, a map.
+ * Declared after .dash-card and with a doubled class so it wins on
+ * specificity rather than relying on source order. */
+.dash-card--flush.dash-card--flush {
+  padding: 0;
+}
+
+/* Consistent vertical rhythm for a page's top-level sections. */
+.dash-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Headers inside a flush card keep the standard inset. */
+.dash-card-header {
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--dash-border);
+}
+
+.dash-tile {
+  background: var(--dash-card-raised);
+  border: 1px solid var(--dash-border);
+  border-radius: 12px;
+}
+
+/* Uppercase micro-label above a value. */
+.dash-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dash-label);
+  line-height: 1.4;
+}
+
+/* Orange-tinted square that holds a small icon, as in the reference. */
+.dash-icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(255, 98, 0, 0.1);
+  color: var(--unify-primary);
+}
+
+/* Primary action. The only element allowed to use the orange gradient. */
+.dash-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5625rem 1rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ff8a2b 0%, #f4320a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.dash-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.dash-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dash-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5625rem 1rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  background: var(--dash-card-raised);
+  border: 1px solid var(--dash-border);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.dash-btn-ghost:hover:not(:disabled) {
+  background: #1f1f1f;
+  border-color: var(--dash-border-strong);
+}
+.dash-btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dash-btn-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+/* Sidebar nav item, active state mirrors the reference dashboard. */
+.dash-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6875rem 0.875rem;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.62);
+  border: 1px solid transparent;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.dash-nav-item:hover {
+  background: rgba(255, 255, 255, 0.035);
+  color: rgba(255, 255, 255, 0.9);
+}
+.dash-nav-item--active {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--dash-border);
+  color: #fff;
+  font-weight: 600;
+}
+.dash-nav-item--active .dash-nav-icon {
+  color: var(--unify-primary);
+}
+.dash-nav-item--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.dash-nav-item--disabled:hover {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* Status pill. Colour comes from a CSS var set per status by the component. */
+.dash-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pill-color);
+  background: color-mix(in srgb, var(--pill-color) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pill-color) 32%, transparent);
+}
+
+/* 2px platform-coloured edge on a connection card. */
+.dash-platform-edge {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  border-radius: 18px 0 0 18px;
+  background: var(--platform-color);
+  opacity: 0.85;
+}
+
+.dash-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }

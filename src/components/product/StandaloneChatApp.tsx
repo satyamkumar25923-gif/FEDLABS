@@ -64,6 +64,7 @@ export function StandaloneChatApp() {
   const [input, setInput] = useState("");
   const [isThinking, setIsThinking] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [surface, setSurface] = useState<ChatSurface>("unify");
   const [surfaceMenuOpen, setSurfaceMenuOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -146,28 +147,51 @@ export function StandaloneChatApp() {
       [threadId]: chatSeedMessages,
     }));
     setActiveThread(threadId);
+    setMobileSidebarOpen(false);
     setInput("");
     window.setTimeout(() => inputRef.current?.focus(), 0);
   };
 
+  const handleSelectThread = (threadId: string) => {
+    setActiveThread(threadId);
+    setMobileSidebarOpen(false);
+  };
+
+  const toggleSidebar = () => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setMobileSidebarOpen((open) => !open);
+    } else {
+      setSidebarOpen((open) => !open);
+    }
+  };
+
   return (
-    <div className="flex h-screen overflow-hidden bg-[#101010] text-white">
+    <div className="relative flex h-screen overflow-hidden bg-[#101010] text-white">
+      {mobileSidebarOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs md:hidden"
+          onClick={() => setMobileSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       <ChatSidebar
         sidebarOpen={sidebarOpen}
+        mobileOpen={mobileSidebarOpen}
         activeThreadId={activeThread}
         threads={threads}
         view="chat"
         onNewChat={newChat}
-        onSelectThread={setActiveThread}
+        onSelectThread={handleSelectThread}
       />
 
       <main className="flex min-w-0 flex-1 flex-col bg-[#181818]">
         <header className="flex h-14 shrink-0 items-center gap-3 border-b border-white/[0.08] px-3 sm:px-4">
           <button
             type="button"
-            onClick={() => setSidebarOpen((open) => !open)}
-             className="rounded-lg p-2 text-white/50 transition-colors hover:bg-white/10 hover:text-white"
-            aria-label={sidebarOpen ? "Hide sidebar" : "Show sidebar"}
+            onClick={toggleSidebar}
+            className="rounded-lg p-2 text-white/50 transition-colors hover:bg-white/[0.08] hover:text-white"
+            aria-label="Toggle sidebar"
           >
             <SidebarSimple weight="fill" size={18} />
           </button>

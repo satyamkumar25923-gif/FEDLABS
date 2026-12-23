@@ -22,7 +22,9 @@ export function Products() {
             Roadmap
           </p>
           <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
-            From <span className="text-gradient">Unify</span> to what&apos;s next
+            From{" "}
+            <span className="text-gradient inline-block px-0.5">Unify</span>{" "}
+            to what&apos;s next
           </h2>
           <div className="section-heading-line mt-4" />
           <p className="mt-4 text-lg leading-relaxed text-text-muted">
