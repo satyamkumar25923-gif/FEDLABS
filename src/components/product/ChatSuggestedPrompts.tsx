@@ -19,7 +19,7 @@ export function ChatSuggestedPrompts({ prompts, onSelectPrompt }: ChatSuggestedP
             <button
               type="button"
               onClick={() => onSelectPrompt(prompt)}
-              className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm text-white/70 transition-colors hover:bg-white/[0.05] hover:text-white"
+               className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white"
             >
               <span>{prompt}</span>
               <CaretRight

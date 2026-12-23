@@ -124,7 +124,7 @@ export function AgentChat({ className = "" }: { className?: string }) {
         <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] p-3">
           <button
             type="button"
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-white/80 transition-colors hover:bg-white/[0.08]"
+             className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/10 px-3 py-2 text-xs font-medium text-white/80 transition-colors hover:bg-white/20"
           >
             <Plus weight="bold" size={14} />
             New chat
@@ -140,11 +140,11 @@ export function AgentChat({ className = "" }: { className?: string }) {
                 <button
                   type="button"
                   onClick={() => setActiveThread(thread.id)}
-                  className={`w-full rounded-lg px-2.5 py-2.5 text-left transition-colors ${
-                    activeThread === thread.id
-                      ? "bg-white/[0.1] text-white"
-                      : "text-white/55 hover:bg-white/[0.05]"
-                  }`}
+                   className={`w-full rounded-lg px-2.5 py-2.5 text-left transition-colors ${
+                     activeThread === thread.id
+                       ? "bg-white/20 text-white"
+                       : "text-white/55 hover:bg-white/10"
+                   }`}
                 >
                   <span className="flex items-center gap-2 text-xs font-medium">
                     <ChatCircleDots weight="fill" size={14} className="shrink-0 opacity-60" />
@@ -167,7 +167,7 @@ export function AgentChat({ className = "" }: { className?: string }) {
           <button
             type="button"
             onClick={() => setSidebarOpen((o) => !o)}
-            className="rounded-lg p-1.5 text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white/80"
+             className="rounded-lg p-1.5 text-white/50 transition-colors hover:bg-white/10 hover:text-white/80"
             aria-label={sidebarOpen ? "Hide sidebar" : "Show sidebar"}
           >
             <SidebarSimple weight="bold" size={18} />

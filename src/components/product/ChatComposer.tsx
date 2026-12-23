@@ -25,7 +25,7 @@ export function ChatComposer({
       <div className="unify-composer flex items-end gap-2 rounded-full px-2 py-2">
         <button
           type="button"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/45 transition-colors hover:bg-white/[0.08] hover:text-white/75"
+           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/45 transition-colors hover:bg-white/10 hover:text-white/75"
           aria-label="Add attachment"
         >
           <Plus weight="bold" size={18} />
