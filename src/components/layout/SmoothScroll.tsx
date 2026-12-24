@@ -23,6 +23,16 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       anchors: {
         offset: -HEADER_OFFSET,
       },
+      // Lenis hijacks wheel/touchpad events on the whole page. Without these,
+      // any inner scroll area (a modal body, a long panel) cannot be scrolled
+      // with a mouse or touchpad - only by dragging its scrollbar - because
+      // Lenis consumes the event and scrolls the page behind it instead.
+      // allowNestedScroll hands the event to any scrollable descendant;
+      // prevent covers dialogs whose content is not (yet) overflowing.
+      allowNestedScroll: true,
+      prevent: (node) =>
+        node.getAttribute("role") === "dialog" ||
+        node.getAttribute("aria-modal") === "true",
     });
 
     document.documentElement.classList.add("lenis", "lenis-smooth");

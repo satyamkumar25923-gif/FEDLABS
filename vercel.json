@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": [
+    {
+      "path": "/api/cron/reddit-scrape",
+      "cron": "*/30 * * * *"
+    },
+    {
+      "path": "/api/cron/reddit-publish",
+      "cron": "*/15 * * * *"
+    }
+  ]
+}

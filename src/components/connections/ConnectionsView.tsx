@@ -14,6 +14,7 @@ import {
 import { HealthSummary } from "./HealthSummary";
 import { PlatformCard, type Availability } from "./PlatformCard";
 import { ConnectPreflightModal } from "./ConnectPreflightModal";
+import { RedditWorkspace } from "@/components/reddit/RedditWorkspace";
 
 type PreflightTarget = {
   platform: PlatformId;
@@ -86,15 +87,25 @@ export function ConnectionsView() {
   const load = useCallback(async (showSpinner = true) => {
     if (showSpinner) setLoading(true);
     try {
-      const [nextConnections, nextReadiness] = await Promise.all([
+      // allSettled, NOT all: these are independent concerns. Readiness is
+      // derived from env/config and needs no database, while list() hits the
+      // connections table. With Promise.all a database outage rejected the
+      // whole batch, readiness stayed null, and every card fell back to
+      // "not_built" - telling the user six integrations do not exist when
+      // they are built and only the connection list was unavailable.
+      const [listed, ready] = await Promise.allSettled([
         connectionsProvider.list(),
         connectionsProvider.readiness(),
       ]);
-      setConnections(nextConnections);
-      setReadiness(nextReadiness);
-      setError(null);
-    } catch {
-      setError("Could not load your connections.");
+
+      if (ready.status === "fulfilled") setReadiness(ready.value);
+      if (listed.status === "fulfilled") setConnections(listed.value);
+
+      // Only the connection list drives this banner. Readiness failing is
+      // reported by the cards themselves.
+      setError(
+        listed.status === "rejected" ? "Could not load your connections." : null
+      );
     } finally {
       setLoading(false);
     }
@@ -359,6 +370,20 @@ export function ConnectionsView() {
                 ))}
               </div>
           </>
+
+          <RedditWorkspace
+            connections={byPlatform.get("reddit") ?? []}
+            readiness={readiness}
+            onConnect={() => setPreflight({ platform: "reddit", mode: "connect" })}
+            onReconnect={(c) =>
+              setPreflight({
+                platform: c.platform,
+                mode: "reconnect",
+                connectionId: c.id,
+                initialScopes: c.grantedScopes,
+              })
+            }
+          />
         </>
       )}
 

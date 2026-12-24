@@ -88,3 +88,68 @@ export type TeamMember = {
   access: TeamMemberRole;
   status: "online" | "away";
 };
+
+export type ApprovalPlatform = "reddit" | "x" | "linkedin";
+
+export type ApprovalStatus =
+  | "pending"
+  | "changes_requested"
+  | "approved"
+  | "rejected";
+
+export type WorkflowMode = "solo" | "team";
+
+export type ApprovalRole = "admin" | "reviewer" | "contributor";
+
+export type BrandCheckpointKey =
+  | "brandIdentity"
+  | "communicationStyle"
+  | "marketingObjective";
+
+export type ApprovalTeamMember = {
+  id: string;
+  name: string;
+  title: string;
+  role: ApprovalRole;
+  canApprove: boolean;
+  canPublish: boolean;
+  platforms: ApprovalPlatform[];
+};
+
+export type ApprovalDraftItem = {
+  id: string;
+  title: string;
+  platform: ApprovalPlatform;
+  targetHandle: string;
+  channelLabel: string;
+  agentName: string;
+  objective: string;
+  scheduledFor: string;
+  status: ApprovalStatus;
+  assignedReviewerId: string;
+  content: string;
+  checkpoints: Record<BrandCheckpointKey, boolean>;
+  reviewerNote?: string;
+  updatedAt: string;
+};
+
+export type ApprovalAuditAction =
+  | "generated"
+  | "edited"
+  | "approved"
+  | "changes_requested"
+  | "rejected"
+  | "reassigned"
+  | "permission_updated"
+  | "reopened";
+
+export type ApprovalAuditEntry = {
+  id: string;
+  draftId: string;
+  draftTitle: string;
+  actor: string;
+  actorRole: string;
+  action: ApprovalAuditAction;
+  detail: string;
+  timestamp: string;
+};

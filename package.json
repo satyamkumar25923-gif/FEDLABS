@@ -12,7 +12,8 @@
     "test:coverage": "vitest run --coverage",
     "postinstall": "prisma skills sync || exit 0",
     "check:crypto": "node --conditions=react-server --experimental-strip-types scripts/check-crypto.mts",
-    "db:migrate": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/migrate.mts"
+    "db:migrate": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/migrate.mts",
+    "cron:local": "node --experimental-strip-types scripts/cron-local.mts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",

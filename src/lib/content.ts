@@ -1,4 +1,7 @@
 import type {
+  ApprovalAuditEntry,
+  ApprovalDraftItem,
+  ApprovalTeamMember,
   ChatMessage,
   ChatThread,
   ConnectedAccount,
@@ -331,7 +334,8 @@ export const features: Feature[] = [
   {
     id: "approval",
     title: "Approval workflows",
-    teaser: "Review agent drafts before they go live - solo founder or team guardrails.",
+    teaser:
+      "Review, edit, approve, or reject AI drafts before publishing — solo checkpoints or role-based team guardrails.",
     icon: "approval",
   },
   {
@@ -417,3 +421,249 @@ export const statusLabels: Record<
     className: "border-white/15 bg-white/5 text-text-muted",
   },
 };
+
+export const approvalTeamMembers: ApprovalTeamMember[] = [
+  {
+    id: "alex",
+    name: "Alex Rivera",
+    title: "Founder · Workspace Admin",
+    role: "admin",
+    canApprove: true,
+    canPublish: true,
+    platforms: ["reddit", "x", "linkedin"],
+  },
+  {
+    id: "sarah",
+    name: "Sarah Chen",
+    title: "Co-founder · Brand Reviewer",
+    role: "reviewer",
+    canApprove: true,
+    canPublish: true,
+    platforms: ["reddit", "x", "linkedin"],
+  },
+  {
+    id: "hardik",
+    name: "Hardik Patel",
+    title: "Growth Ops · Contributor",
+    role: "contributor",
+    canApprove: false,
+    canPublish: false,
+    platforms: ["reddit", "x"],
+  },
+  {
+    id: "rajatava",
+    name: "Rajatava Das",
+    title: "Product Lead · Reviewer",
+    role: "reviewer",
+    canApprove: true,
+    canPublish: false,
+    platforms: ["x", "linkedin"],
+  },
+];
+
+export const approvalDrafts: ApprovalDraftItem[] = [
+  {
+    id: "draft-reddit-seeding",
+    title: "r/SaaS founder pain-point post",
+    platform: "reddit",
+    targetHandle: "u/founder_alex",
+    channelLabel: "r/SaaS",
+    agentName: "Growth agent",
+    objective: "Product discovery & feedback",
+    scheduledFor: "Today · 4:30 PM",
+    status: "pending",
+    assignedReviewerId: "sarah",
+    content:
+      "Most early-stage teams don't fail at product—they burn hours jumping between Notion docs, Reddit tabs, and schedulers just to get one launch post out. We built Unify so founders can brief an AI agent in one chat, review every draft before it ships, and keep co-founders aligned in one queue. Curious how your team handles pre-publish checks today?",
+    checkpoints: {
+      brandIdentity: true,
+      communicationStyle: true,
+      marketingObjective: false,
+    },
+    updatedAt: "2m ago",
+  },
+  {
+    id: "draft-x-launch-thread",
+    title: "X launch thread (6-part story)",
+    platform: "x",
+    targetHandle: "@buildinpublic",
+    channelLabel: "X · Main feed",
+    agentName: "Launch agent",
+    objective: "Waitlist signups",
+    scheduledFor: "Tomorrow · 9:00 AM",
+    status: "pending",
+    assignedReviewerId: "alex",
+    content:
+      "1/ Marketing shouldn't feel like herding 6 browser tabs.\n\n2/ Between Reddit seeding, X threads, and co-founder approvals, great launch ideas die in Slack DMs.\n\n3/ With Unify, AI agents draft platform-native posts—and nothing goes live until you or your designated reviewer signs off.",
+    checkpoints: {
+      brandIdentity: true,
+      communicationStyle: false,
+      marketingObjective: true,
+    },
+    updatedAt: "14m ago",
+  },
+  {
+    id: "draft-engage-reply",
+    title: "Engagement reply on scheduling tools",
+    platform: "x",
+    targetHandle: "@sarahbuilds",
+    channelLabel: "X · Reply thread",
+    agentName: "Engage agent",
+    objective: "Positioning clarity",
+    scheduledFor: "Today · 6:15 PM",
+    status: "changes_requested",
+    assignedReviewerId: "sarah",
+    content:
+      "Scheduling tools only help after the copy is finished. Unify starts upstream: plan the campaign in chat, let the agent draft in your voice, and route through team approval before anything is scheduled.",
+    checkpoints: {
+      brandIdentity: true,
+      communicationStyle: true,
+      marketingObjective: true,
+    },
+    reviewerNote:
+      "Keep the tone conversational and add a concrete example of Reddit + X team guardrails.",
+    updatedAt: "38m ago",
+  },
+  {
+    id: "draft-linkedin-recap",
+    title: "LinkedIn weekly founder memo",
+    platform: "linkedin",
+    targetHandle: "FED Labs",
+    channelLabel: "LinkedIn · Company page",
+    agentName: "Launch agent",
+    objective: "Brand authority",
+    scheduledFor: "Thu · 11:00 AM",
+    status: "approved",
+    assignedReviewerId: "alex",
+    content:
+      "Automated marketing only works when founders trust what goes out under their name. That's why every AI agent run in Unify includes structured brand checkpoints and role-based publishing controls—whether you're shipping solo or with a team.",
+    checkpoints: {
+      brandIdentity: true,
+      communicationStyle: true,
+      marketingObjective: true,
+    },
+    updatedAt: "1h ago",
+  },
+  {
+    id: "draft-reddit-hype",
+    title: "r/startups promo announcement",
+    platform: "reddit",
+    targetHandle: "u/founder_alex",
+    channelLabel: "r/startups",
+    agentName: "Growth agent",
+    objective: "Awareness",
+    scheduledFor: "Blocked",
+    status: "rejected",
+    assignedReviewerId: "alex",
+    content:
+      "🚀 GAME CHANGER ALERT!! Replace your entire marketing department overnight with 10x autonomous AI bots!! Sign up right now!",
+    checkpoints: {
+      brandIdentity: false,
+      communicationStyle: false,
+      marketingObjective: true,
+    },
+    reviewerNote:
+      "Too hype-heavy and violates community guidelines—conflicts with FED Labs' practical founder voice.",
+    updatedAt: "2h ago",
+  },
+];
+
+export const approvalAuditSeed: ApprovalAuditEntry[] = [
+  {
+    id: "audit-1",
+    draftId: "draft-reddit-seeding",
+    draftTitle: "r/SaaS founder pain-point post",
+    actor: "Growth agent",
+    actorRole: "AI Agent",
+    action: "generated",
+    detail: "Generated draft for r/SaaS and held at pre-publish checkpoint.",
+    timestamp: "15:18",
+  },
+  {
+    id: "audit-2",
+    draftId: "draft-engage-reply",
+    draftTitle: "Engagement reply on scheduling tools",
+    actor: "Sarah Chen",
+    actorRole: "Reviewer",
+    action: "changes_requested",
+    detail: "Requested a concrete Reddit + X guardrail example before publishing.",
+    timestamp: "14:45",
+  },
+  {
+    id: "audit-3",
+    draftId: "draft-linkedin-recap",
+    draftTitle: "LinkedIn weekly founder memo",
+    actor: "Alex Rivera",
+    actorRole: "Admin",
+    action: "approved",
+    detail: "Approved all 3 brand checkpoints and queued for Thu · 11:00 AM.",
+    timestamp: "14:10",
+  },
+  {
+    id: "audit-4",
+    draftId: "draft-reddit-hype",
+    draftTitle: "r/startups promo announcement",
+    actor: "Alex Rivera",
+    actorRole: "Admin",
+    action: "rejected",
+    detail: "Blocked off-brand promotional copy from publishing.",
+    timestamp: "13:20",
+  },
+];
+
+export const approvalSampleDrafts: Omit<
+  ApprovalDraftItem,
+  "id" | "status" | "updatedAt"
+>[] = [
+  {
+    title: "r/Entrepreneurship workflow breakdown",
+    platform: "reddit",
+    targetHandle: "u/sarah_pm",
+    channelLabel: "r/Entrepreneurship",
+    agentName: "Growth agent",
+    objective: "Community engagement",
+    scheduledFor: "Fri · 10:30 AM",
+    assignedReviewerId: "sarah",
+    content:
+      "When two co-founders share brand accounts, the hardest part isn't writing posts—it's making sure automated replies still sound like you. Here is our 3-step review checklist before any AI-drafted post leaves the workspace.",
+    checkpoints: {
+      brandIdentity: true,
+      communicationStyle: true,
+      marketingObjective: false,
+    },
+  },
+  {
+    title: "X product changelog spotlight",
+    platform: "x",
+    targetHandle: "@buildinpublic",
+    channelLabel: "X · Main feed",
+    agentName: "Launch agent",
+    objective: "Feature adoption",
+    scheduledFor: "Tomorrow · 2:00 PM",
+    assignedReviewerId: "alex",
+    content:
+      "Shipped role-based approval guardrails in Unify today: admins assign platform reviewers, contributors iterate on AI drafts, and nothing publishes until the checkpoint turns green.",
+    checkpoints: {
+      brandIdentity: true,
+      communicationStyle: true,
+      marketingObjective: true,
+    },
+  },
+  {
+    title: "LinkedIn team alignment note",
+    platform: "linkedin",
+    targetHandle: "FED Labs",
+    channelLabel: "LinkedIn · Company page",
+    agentName: "Engage agent",
+    objective: "Founder trust",
+    scheduledFor: "Mon · 9:30 AM",
+    assignedReviewerId: "rajatava",
+    content:
+      "Speed without guardrails creates brand noise. Unify pairs AI drafting speed with structured human checkpoints—built for solo founders and lean teams who care about every word they publish.",
+    checkpoints: {
+      brandIdentity: true,
+      communicationStyle: false,
+      marketingObjective: true,
+    },
+  },
+];

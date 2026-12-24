@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useSession } from "next-auth/react";
+import { ArrowRight } from "@phosphor-icons/react";
 import { features, flagshipProduct } from "@/lib/content";
 import { featureIconMap } from "@/lib/feature-icons";
 import { IconBadge } from "@/components/ui/IconBadge";
-import { TechCard } from "@/components/ui/TechCard";
-import Link from "next/link";
+import { TechCard, TechChip } from "@/components/ui/TechCard";
 
 const FEATURE_ROUTES: Record<string, string> = {
   team: "/dashboard/[workspaceId]/team",
@@ -67,69 +68,93 @@ export function Features() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => {
             const Icon = featureIconMap[feature.icon];
+            const isApproval = feature.id === "approval";
             const route = FEATURE_ROUTES[feature.id];
-            const isAuthFeature = !!route;
-            
-            let href = "#";
-            if (isAuthFeature) {
-              if (session?.user && defaultWorkspaceId) {
-                href = route.replace("[workspaceId]", defaultWorkspaceId);
-              } else if (session?.user && loadingWorkspace) {
-                href = "#";
-              } else {
-                href = "/auth/signin";
-              }
-            }
+            const isAuthFeature = Boolean(route);
 
-            return (
+            const card = (
               <TechCard
                 key={feature.id}
                 as="article"
                 size="sm"
-                innerClassName="p-5"
-                className={isAuthFeature ? "cursor-pointer hover:border-accent-orange/50 transition-colors" : ""}
+                variant={isApproval ? "featured" : "default"}
+                className={
+                  isApproval
+                    ? "h-full cursor-pointer transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_0_44px_-8px_rgba(255,138,0,0.4)]"
+                    : isAuthFeature || feature.id === "connect"
+                      ? "h-full cursor-pointer transition-colors hover:border-accent-orange/50"
+                      : "h-full"
+                }
+                innerClassName="flex h-full flex-col p-5"
               >
-                {isAuthFeature ? (
-                  session?.user && loadingWorkspace ? (
-                    <>
-                      <div className="mb-4">
-                        <IconBadge icon={Icon} size="sm" />
-                      </div>
-                      <h3 className="text-sm font-bold text-text-primary">
-                        {feature.title}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-text-muted">
-                        {feature.teaser}
-                      </p>
-                    </>
-                  ) : (
-                    <Link href={href} className="block h-full">
-                      <div className="mb-4">
-                        <IconBadge icon={Icon} size="sm" />
-                      </div>
-                      <h3 className="text-sm font-bold text-text-primary">
-                        {feature.title}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-text-muted">
-                        {feature.teaser}
-                      </p>
-                    </Link>
-                  )
-                ) : (
-                  <>
-                    <div className="mb-4">
-                      <IconBadge icon={Icon} size="sm" />
-                    </div>
-                    <h3 className="text-sm font-bold text-text-primary">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-text-muted">
-                      {feature.teaser}
-                    </p>
-                  </>
+                <div className="mb-4 flex items-start justify-between gap-2">
+                  <IconBadge icon={Icon} size="sm" />
+                  {isApproval && <TechChip accent>Open workflow</TechChip>}
+                </div>
+                <h3 className="text-sm font-bold text-text-primary">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 flex-1 text-xs leading-relaxed text-text-muted">
+                  {feature.teaser}
+                </p>
+                {isApproval && (
+                  <div className="mt-4 flex items-center gap-1.5 border-t border-white/[0.08] pt-3 text-xs font-semibold text-[#ffae43]">
+                    <span>Launch approval studio</span>
+                    <ArrowRight
+                      weight="bold"
+                      size={13}
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </div>
                 )}
               </TechCard>
             );
+
+            if (isApproval) {
+              return (
+                <Link
+                  key={feature.id}
+                  href="/approvals"
+                  className="group block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8a00]"
+                >
+                  {card}
+                </Link>
+              );
+            }
+
+            // Multi-platform connect opens the live Connections dashboard.
+            if (feature.id === "connect") {
+              return (
+                <Link
+                  key={feature.id}
+                  href="/dashboard/connections"
+                  className="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8a00]"
+                >
+                  {card}
+                </Link>
+              );
+            }
+
+            if (isAuthFeature) {
+              if (session?.user && loadingWorkspace) {
+                return card;
+              }
+              const href =
+                session?.user && defaultWorkspaceId
+                  ? route.replace("[workspaceId]", defaultWorkspaceId)
+                  : "/auth/signin";
+              return (
+                <Link
+                  key={feature.id}
+                  href={href}
+                  className="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8a00]"
+                >
+                  {card}
+                </Link>
+              );
+            }
+
+            return card;
           })}
         </div>
       </div>
