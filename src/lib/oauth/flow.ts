@@ -359,8 +359,20 @@ export async function providerGet(
   });
 
   if (!response.ok) {
+    // Include the provider's own explanation. A bare status is not actionable:
+    // X returns 403 both for a missing scope and for an app that lacks the
+    // required access tier, and only the body distinguishes them. Truncated,
+    // and safe to log - this is an error payload, never the token.
+    let detail = "";
+    try {
+      detail = (await response.text()).slice(0, 400);
+    } catch {
+      // Body already consumed or unreadable; the status alone will have to do.
+    }
     throw new OAuthProviderError(
-      `${adapter.id} identity request returned ${response.status}`,
+      `${adapter.id} identity request returned ${response.status}${
+        detail ? `: ${detail}` : ""
+      }`,
       response.status
     );
   }

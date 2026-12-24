@@ -82,6 +82,19 @@ export function Features() {
               );
             }
 
+            // Multi-platform connect opens the live Connections dashboard.
+            if (feature.id === "connect") {
+              return (
+                <Link
+                  key={feature.id}
+                  href="/dashboard/connections"
+                  className="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8a00]"
+                >
+                  {card}
+                </Link>
+              );
+            }
+
             return card;
           })}
         </div>

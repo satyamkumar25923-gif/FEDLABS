@@ -31,7 +31,17 @@ export function useApiResource<T extends { state: string }>(
     setData(fallback);
 
     fetch(url, { cache: "no-store" })
-      .then((response) => response.json() as Promise<T>)
+      .then((response) => {
+        // fetch only rejects on network failure, NOT on 4xx/5xx. Without this
+        // guard a 500 whose body is `{ error: "..." }` parses fine and is
+        // stored as if it were T, so the caller reads fields that are not
+        // there and the page crashes. Throwing routes it into .catch below,
+        // which falls back to the caller's shape with state: "error".
+        if (!response.ok) {
+          throw new Error(`${url} responded ${response.status}`);
+        }
+        return response.json() as Promise<T>;
+      })
       .then((json) => {
         if (!cancelled) setData(json);
       })
