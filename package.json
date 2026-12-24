@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "check:crypto": "node --conditions=react-server --experimental-strip-types scripts/check-crypto.mts",
-    "db:migrate": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/migrate.mts"
+    "db:migrate": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/migrate.mts",
+    "cron:local": "node --experimental-strip-types scripts/cron-local.mts"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

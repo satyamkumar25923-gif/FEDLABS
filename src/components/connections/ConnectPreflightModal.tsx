@@ -92,6 +92,7 @@ export function ConnectPreflightModal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
+        data-lenis-prevent
         className="dash-scroll max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-white/10 bg-[#121212] outline-none sm:rounded-2xl"
       >
         <div className="flex items-start gap-3 border-b border-white/[0.07] p-5 sm:p-6">
