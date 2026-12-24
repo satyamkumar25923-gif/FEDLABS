@@ -41,7 +41,6 @@ export function TechCard({
           border
           border-white/[0.06]
           bg-[#0B0B0B]
-          backdrop-blur-xl
           transition-all
           duration-300
         `,
@@ -128,17 +127,17 @@ export function TechChip({
           font-medium
           tracking-wide
         `,
-        accent
-          ? `
-              border-[#FF6200]/20
-              bg-[#FF6200]/10
-              text-[#FFAE43]
-            `
-          : `
-              border-white/[0.06]
-              bg-white/[0.03]
-              text-neutral-400
-            `,
+          accent
+            ? `
+                border-[#FF6200]/20
+                bg-[#FF6200]/10
+                text-[#FFAE43]
+              `
+            : `
+                border-white/10
+                bg-white/10
+                text-neutral-400
+              `,
         className
       )}
     >

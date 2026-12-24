@@ -200,7 +200,7 @@ export function StandaloneChatApp() {
             <button
               type="button"
               onClick={() => setSurfaceMenuOpen((open) => !open)}
-              className="flex min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.08]"
+              className="flex min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               aria-expanded={surfaceMenuOpen}
               aria-haspopup="menu"
             >
@@ -238,13 +238,13 @@ export function StandaloneChatApp() {
                         setSurface(item.id);
                         setSurfaceMenuOpen(false);
                       }}
-                      className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
-                        selected
-                          ? "bg-white/[0.08] text-white"
-                          : "text-white/65 hover:bg-white/[0.06] hover:text-white"
-                      }`}
+                       className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                         selected
+                           ? "bg-white/20 text-white"
+                           : "text-white/65 hover:bg-white/10 hover:text-white"
+                       }`}
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.06]">
+                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10">
                         {item.id === "unify" ? (
                           <UnifyLogo size={19} />
                         ) : item.icon ? (

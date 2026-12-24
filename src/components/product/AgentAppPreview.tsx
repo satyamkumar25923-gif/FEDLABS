@@ -44,7 +44,7 @@ function PlatformIcon({ platform }: { platform: Channel }) {
 
 const runStatusStyle: Record<string, string> = {
   Running: "bg-emerald-500/15 text-emerald-400 border-emerald-500/20",
-  Scheduled: "bg-white/[0.06] text-white/55 border-white/10",
+  Scheduled: "bg-white/10 text-white/55 border-white/10",
   Draft: "bg-amber-500/10 text-amber-400/90 border-amber-500/20",
 };
 
@@ -81,10 +81,10 @@ export function AgentAppPreview({ className = "" }: { className?: string }) {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-medium text-white/75 transition-colors hover:bg-white/[0.08]"
-          >
+           <button
+             type="button"
+             className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/10 px-2.5 py-1.5 text-[11px] font-medium text-white/75 transition-colors hover:bg-white/20"
+           >
             Acme Startup
             <CaretDown weight="fill" size={11} className="text-white/50" />
           </button>
@@ -109,11 +109,11 @@ export function AgentAppPreview({ className = "" }: { className?: string }) {
                   role="tab"
                   aria-selected={channel === ch.id}
                   onClick={() => setChannel(ch.id)}
-                  className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors ${
-                    channel === ch.id
-                      ? "bg-white/[0.08] text-white ring-1 ring-white/10"
-                      : "text-white/45 hover:bg-white/[0.04] hover:text-white/70"
-                  }`}
+                   className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors ${
+                     channel === ch.id
+                       ? "bg-white/20 text-white ring-1 ring-white/10"
+                       : "text-white/45 hover:bg-white/10 hover:text-white/70"
+                   }`}
                 >
                   <PlatformIcon platform={ch.id} />
                   <span>{ch.label}</span>
@@ -140,11 +140,11 @@ export function AgentAppPreview({ className = "" }: { className?: string }) {
                   role="tab"
                   aria-selected={agent === a.id}
                   onClick={() => setAgent(a.id)}
-                  className={`w-full rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors ${
-                    agent === a.id
-                      ? "bg-[#ff8a00]/12 text-[#ff8a00] ring-1 ring-[#ff8a00]/25"
-                      : "text-white/50 hover:bg-white/[0.04] hover:text-white/75"
-                  }`}
+                   className={`w-full rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors ${
+                     agent === a.id
+                       ? "bg-[#ff8a00]/12 text-[#ff8a00] ring-1 ring-[#ff8a00]/25"
+                       : "text-white/50 hover:bg-white/10 hover:text-white/75"
+                   }`}
                 >
                   {a.label}
                 </button>
@@ -187,7 +187,7 @@ export function AgentAppPreview({ className = "" }: { className?: string }) {
                 key={`${acc.platform}-${acc.handle}`}
                 className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-[#0c0e12] px-3.5 py-2.5 transition-colors hover:border-white/[0.12]"
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.05]">
+                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10">
                   <PlatformIcon platform={acc.platform} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -197,11 +197,11 @@ export function AgentAppPreview({ className = "" }: { className?: string }) {
                   <p className="text-[10px] text-white/38">{acc.owner}</p>
                 </div>
                 <span
-                  className={`shrink-0 rounded px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide ${
-                    acc.status === "connected"
-                      ? "bg-emerald-500/12 text-emerald-400"
-                      : "bg-white/[0.05] text-white/35"
-                  }`}
+                   className={`shrink-0 rounded px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide ${
+                     acc.status === "connected"
+                       ? "bg-emerald-500/12 text-emerald-400"
+                       : "bg-white/10 text-white/35"
+                   }`}
                 >
                   {acc.status}
                 </span>
@@ -214,9 +214,9 @@ export function AgentAppPreview({ className = "" }: { className?: string }) {
           </p>
           <ul className="space-y-2">
             {agentRuns.map((run) => {
-              const style =
-                runStatusStyle[run.status] ??
-                "bg-white/[0.06] text-white/55 border-white/10";
+               const style =
+                 runStatusStyle[run.status] ??
+                 "bg-white/10 text-white/55 border-white/10";
               return (
                 <li
                   key={run.name}

@@ -32,14 +32,14 @@ export function Cta() {
               Request early access
               <ArrowRight weight="fill" size={16} />
             </a>
-            <a
-              href={siteConfig.fedMainUrl}
-              className="inline-flex border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-medium text-text-muted transition-colors hover:border-accent-orange/40 hover:text-text-primary"
-              style={{
-                clipPath:
-                  "polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)",
-              }}
-            >
+             <a
+               href={siteConfig.fedMainUrl}
+               className="inline-flex border border-white/20 bg-white/10 px-6 py-3 text-sm font-medium text-text-muted transition-colors hover:border-accent-orange/40 hover:text-text-primary"
+               style={{
+                 clipPath:
+                   "polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)",
+               }}
+             >
               FED Society
             </a>
           </div>

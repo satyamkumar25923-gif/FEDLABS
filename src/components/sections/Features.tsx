@@ -1,13 +1,49 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { ArrowRight } from "@phosphor-icons/react";
 import { features, flagshipProduct } from "@/lib/content";
 import { featureIconMap } from "@/lib/feature-icons";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { TechCard, TechChip } from "@/components/ui/TechCard";
 
+const FEATURE_ROUTES: Record<string, string> = {
+  team: "/dashboard/[workspaceId]/team",
+  schedule: "/dashboard/[workspaceId]/calendar",
+};
+
 export function Features() {
+  const { data: session } = useSession();
+  const [defaultWorkspaceId, setDefaultWorkspaceId] = useState<string | null>(null);
+  const [loadedForUser, setLoadedForUser] = useState<string | null>(null);
+  const userId = session?.user?.id ?? null;
+  const loadingWorkspace = Boolean(userId && loadedForUser !== userId);
+
+  useEffect(() => {
+    if (!userId) return;
+    let cancelled = false;
+    fetch("/api/user/workspaces")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled && data.workspaces && data.workspaces.length > 0) {
+          setDefaultWorkspaceId(data.workspaces[0].id);
+        }
+      })
+      .catch(() => {
+        // Ignore errors, will use signin fallback
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadedForUser(userId);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
   return (
     <section
       id="capabilities"
@@ -33,6 +69,8 @@ export function Features() {
           {features.map((feature) => {
             const Icon = featureIconMap[feature.icon];
             const isApproval = feature.id === "approval";
+            const route = FEATURE_ROUTES[feature.id];
+            const isAuthFeature = Boolean(route);
 
             const card = (
               <TechCard
@@ -43,7 +81,9 @@ export function Features() {
                 className={
                   isApproval
                     ? "h-full cursor-pointer transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_0_44px_-8px_rgba(255,138,0,0.4)]"
-                    : "h-full"
+                    : isAuthFeature || feature.id === "connect"
+                      ? "h-full cursor-pointer transition-colors hover:border-accent-orange/50"
+                      : "h-full"
                 }
                 innerClassName="flex h-full flex-col p-5"
               >
@@ -88,6 +128,25 @@ export function Features() {
                 <Link
                   key={feature.id}
                   href="/dashboard/connections"
+                  className="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8a00]"
+                >
+                  {card}
+                </Link>
+              );
+            }
+
+            if (isAuthFeature) {
+              if (session?.user && loadingWorkspace) {
+                return card;
+              }
+              const href =
+                session?.user && defaultWorkspaceId
+                  ? route.replace("[workspaceId]", defaultWorkspaceId)
+                  : "/auth/signin";
+              return (
+                <Link
+                  key={feature.id}
+                  href={href}
                   className="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8a00]"
                 >
                   {card}

@@ -48,8 +48,8 @@ const agents: { id: Agent; label: string }[] = [
 
 const runStatusStyle: Record<string, string> = {
   Running: "bg-emerald-500/15 text-emerald-400",
-  Scheduled: "bg-white/[0.08] text-white/55",
-  Draft: "bg-white/[0.08] text-white/50",
+  Scheduled: "bg-white/10 text-white/55",
+  Draft: "bg-white/10 text-white/50",
 };
 
 function memberInitials(name: string) {
@@ -206,11 +206,11 @@ export function UnifyApp({
       <div className="relative flex min-w-0 flex-1 flex-col">
         <div className="unify-main-bg" aria-hidden />
 
-        <header className="relative z-10 flex shrink-0 items-center gap-2 border-b border-white/[0.08] bg-black/50 px-3 py-2.5 backdrop-blur-md sm:px-4 sm:py-3">
+        <header className="relative z-10 flex shrink-0 items-center gap-2 border-b border-white/[0.08] bg-black px-3 py-2.5 sm:px-4 sm:py-3">
           <button
             type="button"
             onClick={() => setSidebarOpen((o) => !o)}
-            className="rounded-lg p-2 text-white/50 transition-colors hover:bg-white/[0.08] hover:text-white"
+             className="rounded-lg p-2 text-white/50 transition-colors hover:bg-white/10 hover:text-white"
             aria-label={sidebarOpen ? "Hide sidebar" : "Show sidebar"}
           >
             <SidebarSimple weight="fill" size={18} />
@@ -243,7 +243,7 @@ export function UnifyApp({
               onSelectPrompt={sendMessage}
             />
 
-            <div className="relative z-10 shrink-0 border-t border-white/[0.08] bg-black/55 px-4 pb-4 pt-3 backdrop-blur-md sm:px-8">
+            <div className="relative z-10 shrink-0 border-t border-white/[0.08] bg-black px-4 pb-4 pt-3 sm:px-8">
               <ChatComposer
                 input={input}
                 setInput={setInput}
@@ -322,11 +322,11 @@ export function UnifyApp({
                           key={ch.id}
                           type="button"
                           onClick={() => setChannel(ch.id)}
-                          className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                            channel === ch.id
-                              ? "bg-white text-black"
-                              : "bg-white/10 text-white/55 hover:bg-white/15 hover:text-white"
-                          }`}
+                           className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                             channel === ch.id
+                               ? "bg-white text-black"
+                               : "bg-white/20 text-white/70 hover:bg-white/30 hover:text-white"
+                           }`}
                         >
                           {ch.label}
                         </button>
@@ -339,7 +339,7 @@ export function UnifyApp({
                         key={`${acc.platform}-${acc.handle}`}
                         className="unify-panel-card flex items-center gap-4 rounded-xl px-4 py-3.5"
                       >
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.06]">
+                         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
                           <PlatformIcon platform={acc.platform} />
                         </div>
                         <div className="min-w-0 flex-1">
@@ -347,11 +347,11 @@ export function UnifyApp({
                           <p className="text-xs text-white/40">{acc.owner}</p>
                         </div>
                         <span
-                          className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase ${
-                            acc.status === "connected"
-                              ? "bg-emerald-500/15 text-emerald-400"
-                              : "bg-white/[0.06] text-white/40"
-                          }`}
+                           className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase ${
+                             acc.status === "connected"
+                               ? "bg-emerald-500/15 text-emerald-400"
+                               : "bg-white/10 text-white/40"
+                           }`}
                         >
                           {acc.status}
                         </span>
@@ -380,7 +380,7 @@ export function UnifyApp({
                         key={member.id}
                         className="unify-panel-card flex items-center gap-4 rounded-xl px-4 py-4"
                       >
-                        <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-sm font-semibold text-white">
+                         <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm font-semibold text-white">
                           {memberInitials(member.name)}
                           <span
                             className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#171717] ${
@@ -396,11 +396,11 @@ export function UnifyApp({
                           <p className="text-xs text-white/40">{member.role}</p>
                         </div>
                         <span
-                          className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase ${
-                            member.access === "admin"
-                              ? "bg-white/12 text-white/70"
-                              : "bg-white/[0.06] text-white/45"
-                          }`}
+                           className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase ${
+                             member.access === "admin"
+                               ? "bg-white/12 text-white/70"
+                               : "bg-white/10 text-white/45"
+                           }`}
                         >
                           {member.access}
                         </span>
@@ -430,11 +430,11 @@ export function UnifyApp({
                         key={a.id}
                         type="button"
                         onClick={() => setAgent(a.id)}
-                        className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                          agent === a.id
-                            ? "bg-white text-black"
-                            : "bg-white/10 text-white/50 hover:bg-white/15 hover:text-white"
-                        }`}
+                           className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                             agent === a.id
+                               ? "bg-white text-black"
+                               : "bg-white/20 text-white/70 hover:bg-white/30 hover:text-white"
+                           }`}
                       >
                         {a.label}
                       </button>
@@ -453,10 +453,10 @@ export function UnifyApp({
                           </p>
                         </div>
                         <span
-                          className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
-                            runStatusStyle[run.status] ??
-                            "bg-white/[0.08] text-white/55"
-                          }`}
+                           className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
+                             runStatusStyle[run.status] ??
+                             "bg-white/10 text-white/55"
+                           }`}
                         >
                           {run.status}
                         </span>
@@ -467,7 +467,7 @@ export function UnifyApp({
               )}
             </div>
 
-            <div className="shrink-0 border-t border-white/[0.08] bg-black/55 px-4 py-3 backdrop-blur-md sm:px-8">
+            <div className="shrink-0 border-t border-white/[0.08] bg-black px-4 py-3 sm:px-8">
               <button
                 type="button"
                 onClick={() => setView("chat")}

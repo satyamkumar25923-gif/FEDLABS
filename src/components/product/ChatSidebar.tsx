@@ -57,11 +57,11 @@ export function ChatSidebar({
       </div>
 
       <div className="space-y-0.5 px-2 py-2">
-        <button
-          type="button"
-          onClick={onNewChat}
-          className="flex w-full items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.06] px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/[0.1]"
-        >
+         <button
+           type="button"
+           onClick={onNewChat}
+           className="flex w-full items-center gap-2.5 rounded-lg border border-white/10 bg-white/10 px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/20"
+         >
           <NotePencil weight="fill" size={17} className="text-white/70" />
           New chat
         </button>
@@ -72,7 +72,7 @@ export function ChatSidebar({
           <ChartBar weight="fill" size={17} className="text-[#ffae43]" />
           Analytics
         </Link>
-        <label className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-white/50 transition-colors focus-within:bg-white/[0.05] focus-within:text-white/75">
+        <label className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-white/50 transition-colors focus-within:bg-white/10 focus-within:text-white/75">
           <MagnifyingGlass weight="fill" size={17} className="text-white/40" />
           <span className="sr-only">Search chats</span>
           <input
@@ -95,11 +95,11 @@ export function ChatSidebar({
                 <button
                   type="button"
                   onClick={() => onSelectThread(thread.id)}
-                  className={`w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-                    view === "chat" && activeThreadId === thread.id
-                      ? "unify-nav-active text-white"
-                      : "text-white/55 hover:bg-white/[0.05]"
-                  }`}
+                 className={`w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                     view === "chat" && activeThreadId === thread.id
+                       ? "unify-nav-active text-white"
+                       : "text-white/55 hover:bg-white/10"
+                   }`}
                 >
                   <span className="block truncate font-medium">{thread.title}</span>
                   <span className="mt-0.5 block truncate text-[11px] text-white/35">
@@ -127,10 +127,10 @@ export function ChatSidebar({
       </div>
 
       <div className="border-t border-white/[0.06] p-3">
-        <button
-          type="button"
-          className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm text-white/65 transition-colors hover:bg-white/[0.05]"
-        >
+         <button
+           type="button"
+           className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm text-white/65 transition-colors hover:bg-white/10"
+         >
           <span className="truncate font-medium">Acme Startup</span>
           <CaretDown weight="fill" size={14} className="shrink-0 text-white/35" />
         </button>
